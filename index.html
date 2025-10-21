@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grade 10 – Essay Writing Whiteboard</title>
+  <style>
+    body {
+      background: #dcdcdc;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 50px;
+    }
+    .whiteboard {
+      width: 960px;
+      background: #ffffff;
+      border: 30px solid #c0c0c0;
+      border-radius: 12px;
+      box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      transform: perspective(1000px) rotateX(1deg);
+      position: relative;
+    }
+    .section { margin-bottom: 40px; border-bottom: 6px solid black; padding-bottom: 15px; }
+    h2 { color: #0074a8; display: flex; align-items: center; gap: 10px; }
+    .icon { width: 28px; height: 28px; }
+    p, li { font-size: 16px; line-height: 1.6; color: #333; }
+    ul, ol { padding-left: 20px; }
+
+    .hint { font-size: 13px; color: #555; margin-top: 8px; font-style: italic; }
+
+    .highlight-yellow { background-color: #fff89a; }
+    .highlight-blue { background-color: #a7e0ff; }
+    .highlight-green { background-color: #b4f8c8; }
+    .highlight-pink { background-color: #ffc6ff; }
+    .highlight-orange { background-color: #ffd6a5; }
+
+    .highlight-yellow, .highlight-blue, .highlight-green, .highlight-pink, .highlight-orange { cursor: pointer; border-radius: 4px; padding: 2px 4px; }
+
+    .dialogue-box { position: fixed; top: 50px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px); padding: 30px; border: 2px solid #0074a8; border-radius: 12px; max-width: 600px; z-index: 1000; opacity: 0; transition: opacity 0.5s ease-in-out; display: none; }
+    .dialogue-box.show { display: block; opacity: 1; }
+    .close-btn { float: right; cursor: pointer; font-size: 18px; color: #444; background: #eee; padding: 4px 10px; border-radius: 6px; margin-top: -10px; }
+
+    .answer-button { background-color: #0074a8; color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 16px; cursor: pointer; margin-top: 20px; transition: background 0.3s ease, transform 0.2s ease; }
+    .answer-button:hover { background-color: #0094d8; transform: scale(1.05); }
+
+    @media (max-width: 768px) { .whiteboard { width: 90%; padding: 20px; border-width: 15px; } p, li { font-size: 14px; } }
+  </style>
+  <script>
+    const chalkSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d6318b1b1.mp3?filename=chalk-on-blackboard-6873.mp3");
+    function toggleBox(id) {
+      const box = document.getElementById(id);
+      if (box.classList.contains("show")) {
+        box.classList.remove("show");
+        setTimeout(() => (box.style.display = "none"), 500);
+      } else {
+        box.style.display = "block";
+        setTimeout(() => box.classList.add("show"), 10);
+        chalkSound.currentTime = 0; chalkSound.play().catch(() => {});
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="whiteboard">
+
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/emoji/48/calendar-emoji.png"/> Date</h2>
+      <p>21 October 2025</p>
+    </div>
+
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/emoji/48/open-book-emoji.png"/> Topic</h2>
+      <p>Essay Writing – Narrative, Reflective, Discursive</p>
+    </div>
+
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/color/48/goals--v1.png"/> Lesson Objectives (SWBAT)</h2>
+      <ul>
+        <li>Identify and explain the <span class="highlight-blue" onclick="toggleBox('structureBox')">structure and features</span> of narrative, reflective, and discursive essays.</li>
+        <li><span class="highlight-green" onclick="toggleBox('planBox')">Plan and write</span> a focused essay with a clear purpose and audience.</li>
+      </ul>
+    </div>
+
+    <div id="structureBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('structureBox')">✖</span><p>All essays have an introduction, body, and conclusion. Narrative tells a story, reflective shows growth or insight, and discursive explores both sides of an issue.</p></div>
+    <div id="planBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('planBox')">✖</span><p>Plan your essay before writing. Decide on your thesis, tone, and structure. This helps maintain focus and flow.</p></div>
+
+    <div class="section">
+      <h2>⏱️ PDN (Please Do Now)</h2>
+      <ol>
+        <li>What makes an essay effective?</li>
+        <li>What’s the difference between narrative and reflective writing?</li>
+        <li>What does the word “discursive” mean?</li>
+      </ol>
+      <button class="answer-button" onclick="toggleBox('pdnAnswersBox')">Show Answers</button>
+    </div>
+
+    <div id="pdnAnswersBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('pdnAnswersBox')">✖</span><p><strong>Suggested Answers:</strong><br><br>
+    1. An effective essay is clear, structured, and communicates its main idea well.<br>
+    2. Narrative writing tells a story; reflective writing shares lessons learned from personal experience.<br>
+    3. “Discursive” means balanced discussion of different viewpoints before a conclusion.</p></div>
+
+    <div class="section">
+      <h2>👀 See It</h2>
+      <p>Open <span class="highlight-yellow">Google Classroom</span> to read example introductions and outlines for each essay type.</p>
+    </div>
+
+    <div class="section">
+      <h2>🧩 Name It</h2>
+      <ul>
+        <li><span class="highlight-blue" onclick="toggleBox('narrativeBox')">Narrative Essay</span></li>
+        <li><span class="highlight-green" onclick="toggleBox('reflectiveBox')">Reflective Essay</span></li>
+        <li><span class="highlight-pink" onclick="toggleBox('discursiveBox')">Discursive Essay</span></li>
+        <li><span class="highlight-orange" onclick="toggleBox('thesisBox')">Thesis Statement</span></li>
+      </ul>
+    </div>
+
+    <div id="narrativeBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('narrativeBox')">✖</span><p>A narrative essay tells a story from a personal or fictional perspective, focusing on events and emotions.</p></div>
+    <div id="reflectiveBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('reflectiveBox')">✖</span><p>A reflective essay looks back on an experience and analyses its impact or lesson learned.</p></div>
+    <div id="discursiveBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('discursiveBox')">✖</span><p>A discursive essay presents different viewpoints on an issue, leading to a logical conclusion.</p></div>
+    <div id="thesisBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('thesisBox')">✖</span><p>Your thesis is your main idea — it directs the essay and tells the reader what to expect.</p></div>
+
+    <div class="section">
+      <h2>❓ Do It</h2>
+      <p>In pairs, complete the table below.</p>
+      <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%; text-align: left;">
+        <tr style="background-color: #a7e0ff;">
+          <th>Essay Type</th>
+          <th>Purpose</th>
+          <th>Key Features</th>
+        </tr>
+        <tr><td>Narrative</td><td>To tell a story</td><td>Characters, plot, conflict</td></tr>
+        <tr><td>Reflective</td><td></td><td></td></tr>
+        <tr><td>Discursive</td><td></td><td></td></tr>
+      </table>
+      <p class="hint">💡 Hint: Use examples from the Name It section to help fill in the missing details for Reflective and Discursive essays.</p>
+      <button class="answer-button" onclick="toggleBox('answersBox')">Show Suggested Answers</button>
+    </div>
+
+    <div id="answersBox" class="dialogue-box"><span class="close-btn" onclick="toggleBox('answersBox')">✖</span><p><strong>Suggested Answers:</strong><br><br>
+    Reflective - Purpose: To explore personal growth or lessons learned. Key Features: First person, emotional tone, introspection.<br><br>
+    Discursive - Purpose: To discuss both sides of an issue. Key Features: Logical arguments, balanced tone, formal language.</p></div>
+
+    <div class="section">
+      <h2>🔁 Do It Again</h2>
+      <p>Select one essay type and plan:</p>
+      <ul>
+        <li>Topic or thesis statement</li>
+        <li>3 key points or paragraphs</li>
+        <li>Conclusion message</li>
+      </ul>
+      <button class="answer-button" onclick="toggleBox('doItAgainHintBox')">Hint</button>
+    </div>
+
+    <div id="doItAgainHintBox" class="dialogue-box">
+      <span class="close-btn" onclick="toggleBox('doItAgainHintBox')">✖</span>
+      <p><strong>Hint:</strong> Begin with a strong thesis that clearly states your focus. Organize your 3 key points logically and connect each one back to your thesis. End with a conclusion that reinforces your message and leaves the reader with something to think about.</p>
+    </div>
+
+    <div class="section">
+      <h2>📝 Independent Practice</h2>
+      <p>Write one full essay (180–250 words). Choose one:</p>
+      <ul>
+        <li>A <span class="highlight-yellow" onclick="toggleBox('indNarrative')">narrative</span> about a meaningful event. <span class="hint">Hint: Focus on sensory details and a clear sequence of events.</span></li>
+        <li>A <span class="highlight-green" onclick="toggleBox('indReflective')">reflective</span> essay: "What I’ve learnt this year?" <span class="hint">Hint: Describe the experience and explain what it taught you or how it changed you.</span></li>
+        <li>A <span class="highlight-pink" onclick="toggleBox('indDiscursive')">discursive</span> essay: "Should homework be banned?" <span class="hint">Hint: Present both viewpoints fairly before giving your reasoned conclusion.</span></li>
+      </ul>
+    </div>
+
+    <div id="indNarrative" class="dialogue-box"><span class="close-btn" onclick="toggleBox('indNarrative')">✖</span><p>Use vivid language and emotion to make your story engaging and memorable.</p></div>
+    <div id="indReflective" class="dialogue-box"><span class="close-btn" onclick="toggleBox('indReflective')">✖</span><p>Focus on what you learned and how the experience changed you.</p></div>
+    <div id="indDiscursive" class="dialogue-box"><span class="close-btn" onclick="toggleBox('indDiscursive')">✖</span><p>Present both sides fairly before sharing your final opinion.</p></div>
+
+  </div>
+</body>
+</html>
